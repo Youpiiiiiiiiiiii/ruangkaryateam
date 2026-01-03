@@ -1,8 +1,10 @@
 const express = require('express');
 const mysql = require('mysql');
+const cors = require('cors');
 const app = express();
 const port = 8000;
 
+app.use(cors());
 
 const database = mysql.createConnection({
     host:"localhost",
@@ -16,7 +18,7 @@ database.connect(function(err){
     console.log('Database Connected!');
 });
 
-app.get('/', (req, res) => {
+app.get('/api/v1/users', (req, res) => {
     database.query("SELECT * FROM user", (err,rows) => {
         if(err) throw err;
         res.json({
